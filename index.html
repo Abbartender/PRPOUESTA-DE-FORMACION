@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Capacitación — Agustín Balegno</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --gold:    #C8A84B;
+    --gold-lt: #E4C97A;
+    --dark:    #0D0D0D;
+    --dark2:   #141414;
+    --dark3:   #1C1C1C;
+    --dark4:   #252525;
+    --mid:     #3A3A3A;
+    --text:    #C8C8C8;
+    --text-lt: #E8E8E8;
+    --white:   #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text-lt);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── UTILS ── */
+  .gold { color: var(--gold); }
+  .caps { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
+
+  /* ── HEADER ── */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,168,75,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+  }
+
+  .header-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .header-logo span { color: var(--gold); }
+
+  .header-tagline {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 160px 48px 100px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .hero-title .line-gold { color: var(--gold); display: block; }
+
+  .hero-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text);
+    margin-top: 28px;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 44px 0;
+  }
+
+  .hero-intro {
+    font-size: 16px;
+    color: var(--text);
+    max-width: 620px;
+    line-height: 1.8;
+  }
+  .hero-intro strong {
+    color: var(--text-lt);
+    font-weight: 600;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(34px, 5vw, 52px);
+    letter-spacing: 0.03em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 40px;
+  }
+
+  /* ── MODULOS ── */
+  .modulos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .modulo {
+    background: var(--dark2);
+    padding: 36px 32px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .modulo:hover { background: var(--dark3); }
+
+  .modulo-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(200,168,75,0.12);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .modulo-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 16px;
+  }
+
+  .modulo-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modulo-items li {
+    font-size: 14px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .modulo-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+    top: 3px;
+  }
+
+  /* Extra sin cargo badge */
+  .badge-extra {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 4px 10px;
+    margin-bottom: 14px;
+  }
+
+  /* ── FORMATOS ── */
+  .formatos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .formato {
+    background: var(--dark2);
+    padding: 32px 28px;
+    position: relative;
+  }
+  .formato::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--dark4);
+    transition: background 0.2s;
+  }
+  .formato:hover::before { background: var(--gold); }
+
+  .formato-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .formato-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .formato-desc {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── PARTICIPANTES ── */
+  .participantes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 16px;
+  }
+
+  .participante {
+    background: var(--dark2);
+    padding: 20px 28px;
+    font-size: 15px;
+    color: var(--text-lt);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .participante::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    display: block;
+    flex-shrink: 0;
+    transform: rotate(45deg);
+  }
+
+  /* ── BENEFICIOS ── */
+  .beneficios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 16px;
+  }
+
+  .beneficio {
+    background: var(--dark2);
+    padding: 28px 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .beneficio-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  .beneficio-body {}
+  .beneficio-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-lt);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .beneficio-desc {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── BIO ── */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .bio-text {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .bio-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bio-items li {
+    font-size: 14px;
+    color: var(--text);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .bio-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+    top: 3px;
+  }
+  .bio-items li strong {
+    color: var(--text-lt);
+  }
+
+  .bio-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-box {
+    background: var(--dark2);
+    padding: 28px 32px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--dark2);
+    border-top: 1px solid rgba(200,168,75,0.15);
+    padding: 80px 48px;
+    text-align: center;
+  }
+
+  .cta-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: 0.03em;
+    color: var(--white);
+    max-width: 680px;
+    margin: 0 auto 16px;
+    line-height: 1.15;
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 44px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 16px 40px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cta-btn:hover {
+    background: var(--gold-lt);
+  }
+
+  .cta-url {
+    display: block;
+    margin-top: 28px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+  .footer-brand span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .site-header { position: static; }
+    .hero { padding-top: 40px; }
+    .cta-btn { border: 2px solid var(--gold); }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 700px) {
+    .site-header { padding: 0 20px; }
+    .header-tagline { display: none; }
+    .hero, .section { padding-left: 20px; padding-right: 20px; }
+    .modulos, .formatos, .beneficios, .bio-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 120px; }
+    .site-footer { flex-direction: column; gap: 12px; text-align: center; }
+    .cta-section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="https://agustinbalegnobartender.com" class="header-logo">ABB<span>·</span></a>
+  <span class="header-tagline">Agustín Balegno Bartender</span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Propuesta de capacitación · Confidencial</p>
+  <h1 class="hero-title">
+    CAPACITACIÓN
+    <span class="line-gold">EN BARRA.</span>
+  </h1>
+  <p class="hero-subtitle">Santa Carne · Don José</p>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-intro">
+    Esta propuesta surge de una mirada directa sobre lo que necesita la operación de bebidas en tus locales: 
+    <strong>no teoría, sino herramientas concretas</strong> para que la barra funcione mejor desde mañana.
+    <br><br>
+    El foco está puesto en tres cosas: que los cócteles del menú se ejecuten bien, que el equipo tenga 
+    claridad sobre los procesos, y que los clásicos que ofrecés queden 
+    <strong>alineados con los estándares internacionales.</strong>
+  </p>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section class="section">
+  <p class="section-label">El programa</p>
+  <h2 class="section-title">QUÉ INCLUYE</h2>
+
+  <div class="modulos">
+
+    <div class="modulo">
+      <span class="modulo-num">01</span>
+      <p class="modulo-title">Preparación de cócteles del menú</p>
+      <ul class="modulo-items">
+        <li>Repaso y ejecución de cada cóctel del menú actual</li>
+        <li>Corrección de técnicas, tiempos y presentación</li>
+        <li>Espacio abierto para preguntas y ajustes en el momento</li>
+      </ul>
+    </div>
+
+    <div class="modulo">
+      <span class="modulo-num">02</span>
+      <p class="modulo-title">Revisión de procesos de barra</p>
+      <ul class="modulo-items">
+        <li>Organización del mise en place y flujo de trabajo</li>
+        <li>Optimización de tiempos en servicio</li>
+        <li>Orden y criterio para momentos de alta demanda</li>
+      </ul>
+    </div>
+
+    <div class="modulo">
+      <span class="modulo-num">03</span>
+      <p class="modulo-title">Set de recetas estandarizadas</p>
+      <ul class="modulo-items">
+        <li>Recetario de clásicos internacionales alineados a estándares IBA</li>
+        <li>Formato claro, consultable y reproducible por todo el equipo</li>
+        <li>Base para que la ejecución no dependa de una sola persona</li>
+      </ul>
+    </div>
+
+    <div class="modulo">
+      <span class="modulo-num">+</span>
+      <div class="badge-extra">Extra sin cargo</div>
+      <p class="modulo-title">Revisión de la propuesta Sunzet</p>
+      <ul class="modulo-items">
+        <li>Lectura y análisis del proyecto de bebidas previsto</li>
+        <li>Punto de vista externo sobre coherencia, viabilidad y servicio</li>
+        <li>Observaciones concretas para tener un punto de control real</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMATOS -->
+<section class="section">
+  <p class="section-label">Cómo lo hacemos</p>
+  <h2 class="section-title">FORMATOS DISPONIBLES</h2>
+  <p style="font-size:15px; color:var(--text); max-width:520px;">
+    La capacitación se adapta a lo que mejor funcione para tu operación. Elegís el formato, nosotros ejecutamos.
+  </p>
+
+  <div class="formatos">
+
+    <div class="formato">
+      <span class="formato-tag">Opción A</span>
+      <p class="formato-title">UNO POR LOCAL</p>
+      <p class="formato-desc">Una sesión en Santa Carne + una sesión en Don José. Cada equipo en su propio espacio, con el tiempo necesario.</p>
+    </div>
+
+    <div class="formato">
+      <span class="formato-tag">Opción B</span>
+      <p class="formato-title">LOS DOS JUNTOS</p>
+      <p class="formato-desc">Un único encuentro con el personal de ambos locales. Más eficiente, misma calidad y el beneficio de que los equipos se conocen entre sí.</p>
+    </div>
+
+    <div class="formato">
+      <span class="formato-tag">Opción C</span>
+      <p class="formato-title">EN VIVO EN LA BARRA</p>
+      <p class="formato-desc">Si no hay fecha disponible, la capacitación se hace durante el servicio. Trabajamos junto al bartender, paso a paso, sin detener la operación.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PARTICIPANTES -->
+<section class="section">
+  <p class="section-label">Quién puede sumarse</p>
+  <h2 class="section-title">PERFILES</h2>
+  <p style="font-size:15px; color:var(--text); margin-bottom:24px; max-width:480px;">
+    La capacitación está diseñada para ser útil en todos los niveles del equipo.
+  </p>
+
+  <div class="participantes">
+    <div class="participante">Bartenders a cargo de la barra</div>
+    <div class="participante">Camareros con intención de moverse a barra</div>
+    <div class="participante">Gerentes o encargados que necesitan entender el servicio de bebidas desde adentro</div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="section">
+  <p class="section-label">El retorno</p>
+  <h2 class="section-title">LO QUE TE QUEDA</h2>
+
+  <div class="beneficios">
+
+    <div class="beneficio">
+      <span class="beneficio-icon">📋</span>
+      <div class="beneficio-body">
+        <p class="beneficio-title">Recetas estandarizadas</p>
+        <p class="beneficio-desc">Alineadas con los estándares internacionales de cócteles clásicos. Sin interpretaciones.</p>
+      </div>
+    </div>
+
+    <div class="beneficio">
+      <span class="beneficio-icon">🍸</span>
+      <div class="beneficio-body">
+        <p class="beneficio-title">Bartender más organizado</p>
+        <p class="beneficio-desc">Procesos claros y ordenados en la barra. Menos errores, más velocidad.</p>
+      </div>
+    </div>
+
+    <div class="beneficio">
+      <span class="beneficio-icon">💰</span>
+      <div class="beneficio-body">
+        <p class="beneficio-title">Mayor ticket promedio</p>
+        <p class="beneficio-desc">El potencial de maximizar ventas con una carta de bebidas que se ejecuta bien.</p>
+      </div>
+    </div>
+
+    <div class="beneficio">
+      <span class="beneficio-icon">🎯</span>
+      <div class="beneficio-body">
+        <p class="beneficio-title">Herramienta para camareros</p>
+        <p class="beneficio-desc">El equipo de sala suma argumentos reales de venta, no descripciones vacías.</p>
+      </div>
+    </div>
+
+    <div class="beneficio">
+      <span class="beneficio-icon">❤️</span>
+      <div class="beneficio-body">
+        <p class="beneficio-title">Equipo fidelizado</p>
+        <p class="beneficio-desc">El personal valora que la empresa invierte en su formación. Eso se nota.</p>
+      </div>
+    </div>
+
+    <div class="beneficio">
+      <span class="beneficio-icon">✨</span>
+      <div class="beneficio-body">
+        <p class="beneficio-title">Calidad para el cliente</p>
+        <p class="beneficio-desc">Una experiencia de cóctel que respalda el nivel del local. El cliente lo percibe en cada trago.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="section">
+  <p class="section-label">Quién lo lleva adelante</p>
+  <h2 class="section-title">AGUSTÍN BALEGNO</h2>
+
+  <div class="bio-grid">
+    <div>
+      <p class="bio-text">
+        17 años en la industria gastronómica como bartender, educador y consultor. 
+        Trabajo con negocios que quieren una barra que funcione bien — no solo que se vea bien.
+      </p>
+      <ul class="bio-items">
+        <li><strong>Fundador</strong> de ABB Bartenders Academy — más de 1.000 estudiantes formados en Argentina, Ecuador y México</li>
+        <li><strong>Instructor</strong> del programa internacional de Campari Academy</li>
+        <li><strong>Consultoría</strong> en Argentina, México, Ecuador y Costa Rica (W Hotel Guanacaste)</li>
+        <li><strong>Desarrollo</strong> de identidades líquidas para proyectos gastronómicos de distintos perfiles</li>
+      </ul>
+    </div>
+
+    <div class="bio-stats">
+      <div class="stat-box">
+        <p class="stat-num">17</p>
+        <p class="stat-label">Años en la industria</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-num">1.000+</p>
+        <p class="stat-label">Estudiantes formados</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-num">4</p>
+        <p class="stat-label">Países de operación</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="cta-quote">
+    UNA BARRA BIEN CAPACITADA NO ES UN GASTO.<br>
+    <span class="gold">ES LO QUE EL CLIENTE PERCIBE EN CADA TRAGO.</span>
+  </p>
+  <p class="cta-sub">Hablemos y encontramos la mejor forma de arrancar.</p>
+  <a href="https://wa.me/5493512857799" class="cta-btn">Escribir por WhatsApp</a>
+  <span class="cta-url">agustinbalegnobartender.com</span>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-brand">ABB<span>·</span> Agustín Balegno</div>
+  <p class="footer-copy">Bartender · Educador · Consultor Gastronómico · Córdoba · México</p>
+</footer>
+
+</body>
+</html>
